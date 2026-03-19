@@ -60,6 +60,7 @@ function App() {
       try {
         const res = await axios.get("http://localhost:5000/subcategories");
         setSubCategories(res.data);
+        console.log("sub",res.data)
       } catch (error) {
         console.error("Failed to fetch subcategories", error);
       }

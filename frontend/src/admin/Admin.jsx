@@ -45,6 +45,7 @@ export default function Admin({ logout }) {
                     params: { category_id: formData.category }
                 });
                 setSubCategories(res.data);
+                console.log('subcategories',res.data)
 
             } catch (error) {
                 console.error('Failed to fetch subcategories:', error);

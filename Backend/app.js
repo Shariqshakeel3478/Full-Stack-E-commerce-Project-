@@ -50,7 +50,15 @@ const db = sql.createConnection({
     host: process.env.DB_HOST,
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
-    database: process.env.DB_NAME
+    database: process.env.DB_NAME,
+    db_port:process.env.DB_PORT,
+    connectTimeout: 10000, // 10 seconds tak wait karega
+    
+});
+
+db.connect(err => {
+  if(err) console.error('DB Connection Error:', err);
+  else console.log('DB Connected ✅');
 });
 
 
@@ -868,7 +876,7 @@ app.get('/categories', (req, res) => {
 
 app.get('/subcategories', (req, res) => {
     const categoryId = req.query.category_id;
-    let query = 'SELECT * FROM sub_categories';
+    let query = 'SELECT * FROM subcategories';
     let params = [];
 
     if (categoryId) {
